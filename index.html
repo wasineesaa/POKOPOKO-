@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+
+<html lang="th">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>ใช้จ่ายอย่างประหยัด • POKOPOKO</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg poko-navbar sticky-top">
+
+    <div class="container">
+
+      <a class="navbar-brand poko-brand" href="index.html">
+
+        <span class="mini-piggy-logo" aria-hidden="true">
+
+          <span class="slot"></span>
+
+          <span class="eye left"></span>
+
+          <span class="eye right"></span>
+
+          <span class="snout"></span>
+
+        </span>
+
+        POKOPOKO
+
+      </a>
+
+      <button class="navbar-toggler rounded-0 border-2 border-dark bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#pokoNav">
+
+        <span class="navbar-toggler-icon"></span>
+
+      </button>
+
+      <div class="collapse navbar-collapse" id="pokoNav">
+
+        <ul class="navbar-nav ms-auto gap-2 mt-2 mt-lg-0">
+
+          <li class="nav-item"><a class="nav-link poko-nav-link active" href="index.html">หน้าหลัก</a></li>
+
+          <li class="nav-item"><a class="nav-link poko-nav-link" href="transactions.html">รายการทั้งหมด</a></li>
+
+          <li class="nav-item"><a class="nav-link poko-nav-link" href="form.html">เพิ่ม / แก้ไขรายการ</a></li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+ 
+
+  <div class="mc-ticker">
+
+    <div class="mc-ticker-track">
+
+      ✦ ใช้จ่ายอย่างประหยัด • ใช้จ่ายอย่างประหยัด • POKOPOKO กระปุกออมสินหมูอัจฉริยะ ✦
+
+    </div>
+
+  </div>
+
+ 
+
+  <main class="container my-4 my-md-5">
+
+    <div class="poko-hero-block p-4 p-md-5 mb-4">
+
+      <div class="row align-items-center g-4">
+
+        <div class="col-12 col-md-8 text-center text-md-start">
+
+          <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start mb-3">
+
+            <span class="wireframe-tag font-pixel">SMART PIGGY BANK</span>
+
+            <span class="wireframe-tag" style="background:#FCCD03;color:#161326;">스마트 저금통</span>
+
+          </div>
+
+          <h1 class="fw-bold mb-2">POKOPOKO กระปุกออมสินหมูอัจฉริยะ</h1>
+
+          <p class="mb-4">
+
+            <em>•ระบบบันทึกรายรับ-รายจ่าย <br>
+
+                •วิเคราะห์พฤติกรรมการใช้จ่าย คำนวณยอดคงเหลือ สัดส่วนหมวดหมู่<br> 
+
+                •ความคืบหน้าการออมเงินตามเป้าหมายที่ตั้งไว้</em>
+
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-md-start">
+
+            <a href="form.html" class="btn btn-pixel-primary">+ เพิ่มรายการ</a>
+
+            <a href="transactions.html" class="btn btn-pixel-cyan">รายการทั้งหมด</a>
+
+          </div>
+
+        </div>
+
+ 
+
+        <div class="col-12 col-md-4 text-center">
+
+          <div class="mc-3d-scene" aria-hidden="true">
+
+            <div class="mc-piggy-3d">
+
+              <div class="mc-face mc-face-front">
+
+                <div class="mc-eye left"><div class="mc-pupil"></div></div>
+
+                <div class="mc-eye right"><div class="mc-pupil"></div></div>
+
+                <div class="mc-snout">
+
+                  <div class="mc-nostril"></div>
+
+                  <div class="mc-nostril"></div>
+
+                </div>
+
+              </div>
+
+              <div class="mc-face mc-face-back"></div>
+
+              <div class="mc-face mc-face-right"></div>
+
+              <div class="mc-face mc-face-left"></div>
+
+              <div class="mc-face mc-face-top">
+
+                <div class="mc-coin-slot"></div>
+
+              </div>
+
+              <div class="mc-face mc-face-bottom"></div>
+
+            </div>
+
+          </div>
+
+          <div class="mt-3 fw-bold font-pixel" style="color:#7659FF;" id="piggyMoodTitle">SMART PIGGY BANK</div>
+
+          <div class="mt-1"><span class="mood-pill" id="piggyMoodBadge">กำลังประเมินสถานะ...</span></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+ 
+
+    <div class="row g-3 g-md-4 mb-4">
+
+      <div class="col-12 col-md-4">
+
+        <div class="stat-block stat-income p-4 h-100">
+
+          <div class="font-pixel small fw-bold mb-1">[+]  INCOME / รายรับ</div>
+
+          <div class="fs-3 fw-bold font-mono-num" style="color:#05D16F;" id="totalIncome">0.00 ฿</div>
+
+        </div>
+
+      </div>
+
+      <div class="col-12 col-md-4">
+
+        <div class="stat-block stat-expense p-4 h-100">
+
+          <div class="font-pixel small fw-bold mb-1">[-]  EXPENSE / รายจ่าย</div>
+
+          <div class="fs-3 fw-bold font-mono-num" style="color:#F23F39;" id="totalExpense">0.00 ฿</div>
+
+        </div>
+
+      </div>
+
+      <div class="col-12 col-md-4">
+
+        <div class="stat-block stat-balance p-4 h-100">
+
+          <div class="font-pixel small fw-bold mb-1">[=] PIGGY CHEST / คงเหลือ</div>
+
+          <div class="fs-3 fw-bold font-mono-num" style="color:#7659FF;" id="netBalance">0.00 ฿</div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+ 
+
+    <div class="row g-3 g-md-4 mb-4">
+
+      <div class="col-12 col-lg-6">
+
+        <div class="insight-block p-4 h-100">
+
+          <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+
+            <span class="wireframe-tag font-pixel" style="background:#63D6FF;color:#161326;">SAVING GOAL</span>
+
+            <div class="d-flex align-items-center gap-2">
+
+              <span class="font-mono-num fw-bold" id="goalPercent">0%</span>
+
+              <button type="button" id="editGoalBtn" class="btn btn-sm rounded-0 border-2 border-dark fw-bold py-0 px-2" style="background:#FCCD03;color:#161326;">
+
+                แก้ไข
+
+              </button>
+
+            </div>
+
+          </div>
+
+ 
+
+          <h5 class="fw-bold mb-2">ความคืบหน้ากระปุกออมสินหมู</h5>
+
+ 
+
+          <div id="goalEditBox" class="d-none mb-2">
+
+            <div class="input-group input-group-sm">
+
+              <input type="number" id="goalInput" class="form-control poko-input font-mono-num" min="1" step="1" placeholder="ระบุเป้าหมาย (บาท)" />
+
+              <button type="button" id="saveGoalBtn" class="btn btn-pixel-primary py-1 px-3">บันทึก</button>
+
+              <button type="button" id="cancelGoalBtn" class="btn btn-pixel-cyan py-1 px-2">ยกเลิก</button>
+
+            </div>
+
+          </div>
+
+ 
+
+          <div class="mc-progress-wrap mb-2">
+
+            <div class="mc-progress-bar" id="goalBar"></div>
+
+          </div>
+
+ 
+
+          <div class="d-flex justify-content-between small fw-semibold">
+
+            <span id="goalCurrent">สะสมสุทธิ: 0.00 ฿</span>
+
+            <span class="font-mono-num" id="goalTargetText">เป้าหมาย: 5,000.00 ฿</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+ 
+
+      <div class="col-12 col-lg-6">
+
+        <div class="insight-block p-4 h-100">
+
+          <span class="wireframe-tag font-pixel mb-2" style="background:#FCCD03;color:#161326;">SPENDING INSIGHT</span>
+
+          <h5 class="fw-bold mb-2">วิเคราะห์พฤติกรรมการใช้จ่าย (Rule-based)</h5>
+
+          <ul class="list-unstyled mb-0 small" style="line-height:1.8;">
+
+            <li><strong>หมวดที่ใช้จ่ายสูงสุด:</strong> <span id="topCategory">-</span></li>
+
+            <li><strong>ค่าเฉลี่ยต่อรายการจ่าย:</strong> <span class="font-mono-num" id="avgExpense">0.00 ฿</span></li>
+
+            <li><strong>คำแนะนำจากน้องหมู:</strong> <span id="behaviorTip">รอข้อมูลธุรกรรม...</span></li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+ 
+
+    <div class="text-center">
+
+      <div class="mc-hotbar">
+
+        <a href="index.html" class="mc-slot active-slot text-decoration-none" title="หน้าหลัก">01</a>
+
+        <a href="transactions.html" class="mc-slot text-decoration-none" title="รายการทั้งหมด">02</a>
+
+        <a href="form.html" class="mc-slot text-decoration-none" title="เพิ่มรายการ">03</a>
+
+      </div>
+
+      <div class="small fw-bold mt-2 font-pixel">HOTBAR NAVIGATION — WIREFRAME LAYOUT</div>
+
+    </div>
+
+  </main>
+
+ 
+
+  <footer class="text-center py-3">
+
+    POKOPOKO กระปุกออมสินหมูอัจฉริยะ &copy; WASINEE S. 2026
+
+  </footer>
+
+ 
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+
+    const GOAL_STORAGE_KEY = 'pokopoko_saving_goal';
+
+    const DEFAULT_GOAL = 5000;
+
+    let latestBalance = 0;
+
+ 
+
+    function getSavingGoal() {
+
+      const saved = Number(localStorage.getItem(GOAL_STORAGE_KEY));
+
+      return Number.isFinite(saved) && saved > 0 ? saved : DEFAULT_GOAL;
+
+    }
+
+ 
+
+    function setSavingGoal(val) {
+
+      localStorage.setItem(GOAL_STORAGE_KEY, String(val));
+
+    }
+
+ 
+
+    function fmtMoney(num) {
+
+      return Number(num).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ฿';
+
+    }
+
+ 
+
+    function renderGoalProgress() {
+
+      const goal = getSavingGoal();
+
+      const safeBalance = Math.max(0, latestBalance);
+
+      const pct = Math.min(100, Math.round((safeBalance / goal) * 100));
+
+ 
+
+      document.getElementById('goalPercent').textContent = `${pct}%`;
+
+      document.getElementById('goalBar').style.width = `${pct}%`;
+
+      document.getElementById('goalBar').style.backgroundColor = pct >= 50 ? '#05D16F' : '#FCCD03';
+
+      document.getElementById('goalCurrent').textContent = `สะสมสุทธิ: ${fmtMoney(safeBalance)}`;
+
+      document.getElementById('goalTargetText').textContent = `เป้าหมาย: ${fmtMoney(goal)}`;
+
+    }
+
+ 
+
+    function setupGoalEditor() {
+
+      const editBtn = document.getElementById('editGoalBtn');
+
+      const editBox = document.getElementById('goalEditBox');
+
+      const input = document.getElementById('goalInput');
+
+      const saveBtn = document.getElementById('saveGoalBtn');
+
+      const cancelBtn = document.getElementById('cancelGoalBtn');
+
+ 
+
+      editBtn.addEventListener('click', () => {
+
+        input.value = getSavingGoal();
+
+        editBox.classList.remove('d-none');
+
+        input.focus();
+
+      });
+
+ 
+
+      cancelBtn.addEventListener('click', () => {
+
+        editBox.classList.add('d-none');
+
+      });
+
+ 
+
+      const commitGoal = () => {
+
+        const nextGoal = parseFloat(input.value);
+
+        if (!Number.isFinite(nextGoal) || nextGoal <= 0) {
+
+          alert('กรุณากรอกยอดเป้าหมายมากกว่า 0 บาท');
+
+          input.focus();
+
+          return;
+
+        }
+
+        setSavingGoal(nextGoal);
+
+        editBox.classList.add('d-none');
+
+        renderGoalProgress();
+
+      };
+
+ 
+
+      saveBtn.addEventListener('click', commitGoal);
+
+      input.addEventListener('keydown', (e) => {
+
+        if (e.key === 'Enter') {
+
+          e.preventDefault();
+
+          commitGoal();
+
+        }
+
+      });
+
+    }
+
+ 
+
+    async function loadDashboard() {
+
+      try {
+
+        const res = await fetch('/api/transactions');
+
+        const list = await res.json();
+
+ 
+
+        let income = 0;
+
+        let expense = 0;
+
+        let expenseCount = 0;
+
+        const categoryTotals = {};
+
+ 
+
+        list.forEach(item => {
+
+          const amt = Number(item.amount) || 0;
+
+          if (item.type === 'income') {
+
+            income += amt;
+
+          } else {
+
+            expense += amt;
+
+            expenseCount += 1;
+
+            const cat = item.category || 'ไม่ระบุหมวดหมู่';
+
+            categoryTotals[cat] = (categoryTotals[cat] || 0) + amt;
+
+          }
+
+        });
+
+ 
+
+        latestBalance = income - expense;
+
+        document.getElementById('totalIncome').textContent = fmtMoney(income);
+
+        document.getElementById('totalExpense').textContent = fmtMoney(expense);
+
+        document.getElementById('netBalance').textContent = fmtMoney(latestBalance);
+
+ 
+
+        renderGoalProgress();
+
+ 
+
+        const entries = Object.entries(categoryTotals).sort((a, b) => b[1] - a[1]);
+
+        if (entries.length > 0 && expense > 0) {
+
+          const [topCat, topAmt] = entries[0];
+
+          const share = Math.round((topAmt / expense) * 100);
+
+          document.getElementById('topCategory').textContent = `${topCat} (${fmtMoney(topAmt)} • ${share}% ของรายจ่าย)`;
+
+        } else {
+
+          document.getElementById('topCategory').textContent = 'ยังไม่มีข้อมูลรายจ่าย';
+
+        }
+
+ 
+
+        const avg = expenseCount > 0 ? expense / expenseCount : 0;
+
+        document.getElementById('avgExpense').textContent = `${fmtMoney(avg)} (${expenseCount} รายการ)`;
+
+ 
+
+        const moodBadge = document.getElementById('piggyMoodBadge');
+
+        const tipEl = document.getElementById('behaviorTip');
+
+ 
+
+        if (income === 0 && expense === 0) {
+
+          moodBadge.textContent = 'รอเหรียญแรกเข้ากระปุก';
+
+          moodBadge.style.backgroundColor = '#FCCD03';
+
+          moodBadge.style.color = '#161326';
+
+          tipEl.textContent = 'เริ่มบันทึกรายรับและรายจ่ายอย่างน้อย 5 รายการเพื่อดูสัดส่วนจริง';
+
+        } else if (expense > income) {
+
+          moodBadge.textContent = 'รายจ่ายเกินรายรับ! ต้องเบรกก่อน';
+
+          moodBadge.style.backgroundColor = '#F23F39';
+
+          moodBadge.style.color = '#FFFFFF';
+
+          tipEl.textContent = 'ควรลดหมวดที่ใช้จ่ายสูงสุดและชะลอของฟุ่มเฟือยชั่วคราว';
+
+        } else if (expense / income >= 0.8) {
+
+          moodBadge.textContent = 'กระปุกเริ่มตึง (ใช้ไปแล้ว ≥ 80%)';
+
+          moodBadge.style.backgroundColor = '#FCCD03';
+
+          moodBadge.style.color = '#161326';
+
+          tipEl.textContent = 'คุมยอดต่อครั้งไม่ให้เกินค่าเฉลี่ยเดิม เพื่อรักษาเงินออม';
+
+        } else {
+
+          moodBadge.textContent = 'อิ่มสบายใจ ออมได้ตามแผน';
+
+          moodBadge.style.backgroundColor = '#05D16F';
+
+          moodBadge.style.color = '#FFFFFF';
+
+          tipEl.textContent = 'สัดส่วนการใช้จ่ายอยู่ในเกณฑ์ดี สามารถกันส่วนต่างหยอดกระปุกเพิ่มได้';
+
+        }
+
+      } catch (err) {
+
+        console.error('โหลดแดชบอร์ดไม่สำเร็จ:', err);
+
+      }
+
+    }
+
+ 
+
+    setupGoalEditor();
+
+    loadDashboard();
+
+  </script>
+
+  <script src="tab-marquee.js"></script>
+
+</body>
+
+</html>
