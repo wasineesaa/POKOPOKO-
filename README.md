@@ -1,4 +1,4 @@
-# POKOPOKO — ระบบบันทึกรายรับ-รายจ่าย (Expense Tracker)
+# POKOPOKO กระปุกออมสินหมูอัจฉริยะ — ระบบบันทึกรายรับ-รายจ่าย (Expense Tracker)
 
 เว็บแอปพลิเคชันบันทึกรายรับ-รายจ่ายแบบ Full Stack พัฒนาด้วย Node.js, Express, MongoDB (Mongoose) และหน้าเว็บ HTML, CSS, Bootstrap, JavaScript รองรับการทำงานครบทั้งการเพิ่ม ดู แก้ไข และลบข้อมูล (CRUD)
 
