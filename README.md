@@ -19,7 +19,7 @@
    cd POKOPOKO-
 ## หน้าที่ ทีมเดี่ยว วศินี สอาด
 หน้าที่รับผิดชอบ: Full Stack Development, Frontend UI, Backend REST API, Database (MongoDB) & API Testing
-## รายการ REST API (http://localhost:3000/api/transactions)
+## รายการ REST API 
 -POST /api/transactions — สร้างรายการรายรับ-รายจ่ายใหม่
 -GET /api/transactions — ดึงข้อมูลรายการทั้งหมด
 -GET /api/transactions/:id — ดึงข้อมูลรายการตาม _id
